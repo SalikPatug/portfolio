@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Salik Patug – IT Graduate Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F4F7; --panel:#FFFFFF; --ink:#16233B; --muted:#55627A; --line:#D5DAE3;
+  --blue:#1F4E9C; --blue-ink:#FFFFFF; --amber:#F2A900;
+  --display:"Bricolage Grotesque","Segoe UI",Arial,sans-serif;
+  --body:"Public Sans","Segoe UI",Arial,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0F1624;--panel:#18223A;--ink:#E8EDF7;--muted:#9AA8C2;--line:#2B3856;--blue:#6C9BF0;--blue-ink:#0F1624;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0F1624;--panel:#18223A;--ink:#E8EDF7;--muted:#9AA8C2;--line:#2B3856;--blue:#6C9BF0;--blue-ink:#0F1624;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0;gap:1rem;flex-wrap:wrap}
+.brand{font:800 1.15rem var(--display);text-decoration:none;color:var(--ink)}
+nav a{margin-left:1.25rem;color:var(--muted);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--blue)}
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center;padding:3rem 0 4rem}
+h1{font:800 clamp(2.6rem,6vw,4.4rem)/1.02 var(--display);margin:0 0 1.25rem;letter-spacing:-.02em}
+.lead{color:var(--muted);max-width:34rem;margin:0 0 1.75rem}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.75rem 1.25rem;border-radius:.4rem;font-weight:600;text-decoration:none;border:2px solid var(--blue)}
+.btn.primary{background:var(--blue);color:var(--blue-ink)}
+.btn.ghost{color:var(--blue)}
+/* the memorable thing: a Windows-style form window */
+.win{background:var(--panel);border:1px solid var(--line);border-radius:.5rem;overflow:hidden;box-shadow:.6rem .6rem 0 var(--line)}
+.win .bar{display:flex;justify-content:space-between;align-items:center;background:var(--blue);color:var(--blue-ink);padding:.45rem .75rem;font:600 .9rem var(--body)}
+.win .ctl{display:flex;gap:.35rem}
+.win .ctl i{width:.8rem;height:.8rem;border:2px solid currentColor;display:block}
+.win .body{padding:1.25rem 1.25rem 1.5rem}
+.row{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px dashed var(--line);font-size:.98rem}
+.row:last-child{border-bottom:0}
+.row span:first-child{color:var(--muted)}
+.row span:last-child{font-weight:600;text-align:right}
+.led{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:var(--amber);margin-right:.4rem}
+.photo{width:7.5rem;height:7.5rem;border-radius:50%;object-fit:cover;display:block;margin:0 auto 1rem;border:3px solid var(--amber)}
+.shot{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;margin-bottom:1rem;border:1px solid var(--line);border-radius:.3rem}
+/* sections */
+section{padding:3rem 0;border-top:1px solid var(--line)}
+h2{font:800 1.9rem/1.15 var(--display);margin:0 0 1.5rem;letter-spacing:-.01em}
+h3{font:600 1.15rem/1.3 var(--display);margin:0 0 .35rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.25rem}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:.5rem;padding:1.25rem}
+.box p{margin:0;color:var(--muted);font-size:.98rem}
+.about{max-width:42rem}
+.cert{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.cert:first-of-type{padding-top:0}
+.cert .yr{min-width:4.5rem;color:var(--muted);font-weight:600}
+.cert p{margin:0;color:var(--muted);font-size:.98rem}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0;padding:0;list-style:none}
+.tags li{border:1px solid var(--line);background:var(--panel);padding:.2rem .7rem;border-radius:2rem;font-size:.92rem}
+footer{padding:2.5rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+.theme{margin-left:1.25rem;font:600 .9rem var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:2rem;padding:.35rem .85rem;cursor:pointer}
+.theme:hover{border-color:var(--blue)}
+nav a.active{color:var(--blue);font-weight:600;box-shadow:0 2px 0 var(--amber)}
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding-top:1.5rem}nav a{margin:0 1rem 0 0}.win{box-shadow:.4rem .4rem 0 var(--line)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top">Salik Patug</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#project">Project</a><a href="#certs">Certificates</a><a href="#contact">Contact</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark mode"></button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <h1>Fresh IT graduate who fixes, builds, and learns fast.</h1>
+        <p class="lead">I’m Salik Patug, a new graduate with hands-on computer systems servicing training and a Windows Forms application built in C#. I’m looking for an entry-level IT role where I can keep growing.</p>
+        <div class="btns">
+          <a class="btn primary" href="#contact">Contact me</a>
+          <a class="btn ghost" href="#project">See my project</a>
+        </div>
+      </div>
+      <div class="win" role="img" aria-label="Summary card styled like a Windows form">
+        <div class="bar"><span>Profile</span><span class="ctl" aria-hidden="true"><i></i><i></i></span></div>
+        <div class="body">
+          <!-- CHANGE src below to your photo file, e.g. src="me.jpg" -->
+          <img class="photo" alt="Photo of Salik Patug" src="C:\Users\ADMIN\OneDrive\Desktop\portfolio\SALIK.JPG">
+          <div class="row"><span>Status</span><span><b class="led"></b>Open to work</span></div>
+          <div class="row"><span>Role</span><span>Entry-level IT</span></div>
+          <div class="row"><span>Certified</span><span>CSS NC II</span></div>
+          <div class="row"><span>Language</span><span>C# (WinForms), HTML, CSS, JavaScript, Python</span></div>
+          <div class="row"><span>Based in</span><span>Datu Odin Sinsuat, Maguindanao Del Norte</span></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="about">
+      <h2>About me</h2>
+      <div class="about">
+        <p>I recently graduated with a degree in Information Technology. During my studies I trained in computer systems servicing and learned how to assemble, install, and troubleshoot computers and small networks.</p>
+        <p>I also built a desktop application with C# and Windows Forms, which taught me how to plan a program, write the code, and test it until it works. I’m now learning web development with ASP.NET and Python.</p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>What I can do</h2>
+      <div class="cols">
+        <div class="box"><h3>Computer servicing</h3><p>Assemble and disassemble PCs, install operating systems and software, and diagnose common hardware and software problems.</p></div>
+        <div class="box"><h3>Networking basics</h3><p>Set up wired and wireless connections, configure basic network settings, and check that devices can talk to each other.</p></div>
+        <div class="box"><h3>Programming</h3><p>Write C# programs and design Windows Forms screens with buttons, inputs, and data lists.</p></div>
+        <div class="box"><h3>Learning now</h3><p>ASP.NET web apps, HTML and CSS, and database basics.</p></div>
+      </div>
+      <ul class="tags" aria-label="Tools">
+        <li>C#</li><li>Windows Forms</li><li>Visual Studio</li><li>HTML</li><li>CSS</li><li>Windows 10/11</li><li>PC troubleshooting</li><li>Microsoft Office</li>
+      </ul>
+    </section>
+
+    <section id="project">
+      <h2>Project</h2>
+      <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))">
+        <div class="win">
+          <div class="bar"><span>Smart Poultry Monitoring</span><span class="ctl" aria-hidden="true"><i></i><i></i></span></div>
+          <div class="body">
+            <!-- CHANGE src below to your screenshot file, e.g. src="screenshot1.png" -->
+            <img class="shot" alt="Screenshot of my Windows Forms project" src="C:\Users\ADMIN\OneDrive\Desktop\portfolio\monitoring.png">
+            <p style="margin:0 0 .75rem">Poultry monitoring with a camera (often called computer vision or smart poultry farming) is an automated system that uses cameras and sensors to watch over chickens, ducks, or other poultry 24/7.</p>
+            <div class="row"><span>Type</span><span>Desktop app</span></div>
+            <div class="row"><span>Built with</span><span>C#, Windows Forms</span></div>
+            <div class="row"><span>Data</span><span>MySql</span></div>
+          </div>
+        </div>
+        <div>
+          <h3>What I did</h3>
+          <p style="color:var(--muted);margin:0 0 1rem">"For my project, I built an IoT-based poultry monitoring system using an ESP32-CAM, a DHT11 temperature and humidity sensor, and a sound sensor, all wired together on a breadboard. Instead of using a separate motion sensor, I used the ESP32-CAM's live video feed connected to my VS Code project to track chick movement and clustering behavior—like whether they are huddling from the cold or spreading out from too much heat. By combining the camera feed with temperature, humidity, and sound readings, my system can detect thermal stress or unusual flock noise in real time. I also set it up to log sensor readings and snapshots onto a MicroSD card for offline backup while streaming live data to my dashboard."</p>
+          <p style="margin:0"><a href="https://github.com/SalikPatug/Smart-Monitoring">View source code</a> </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="certs">
+      <h2>Certificates and training</h2>
+      <div class="cert"><div class="yr">2024</div><div><h3>Computer Systems Servicing NC II</h3><p>TESDA national certificate in installing, configuring, and maintaining computer systems and networks.</p></div></div>
+      <div class="cert"><div class="yr">2024</div><div><h3>ICT Training on how to develop ICT Business Model: The Tankyou "Quest"</h3><p>Organized by Japan International Cooperation Agency (JICA)</p></div></div>
+      <div class="cert"><div class="yr">2024</div><div><h3>Webinar on CYBERSECURITY AWARENESS for EVERYONE</h3><p>Organized by DICT</p></div></div>
+    </section>
+
+    <section id="contact">
+      <h2>Let’s talk</h2>
+      <p style="max-width:34rem;margin-top:0">I’m available for entry-level roles in IT support, systems servicing, and junior development.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:you@example.com">salikpatug36@gmail.com</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/
+salik-patug-08731b378 ">LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/SalikPatug/Smart-Monitoring">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year">2026</span> Salik Patug</footer>
+</div>
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+
+  // 1. Light / dark mode button (remembers your choice)
+  var btn = document.getElementById('theme');
+  var saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  var startDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  function setTheme(t) {
+    root.setAttribute('data-theme', t);
+    btn.textContent = t === 'dark' ? '\u2600 Light' : '\u263E Dark';
+  }
+  setTheme(saved || (startDark ? 'dark' : 'light'));
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+
+  // 2. Sections fade in while you scroll
+  var items = document.querySelectorAll('section, .box, .cert');
+  items.forEach(function (el) { el.classList.add('reveal'); });
+  if ('IntersectionObserver' in window) {
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(function (el) { seen.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // 3. Highlight the menu link of the section you are reading
+  var links = document.querySelectorAll('nav a');
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+        });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('section[id]').forEach(function (s) { spy.observe(s); });
+  }
+
+  // 4. Footer year updates itself
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
